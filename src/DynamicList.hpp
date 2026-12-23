@@ -25,6 +25,8 @@ public:
     //additional operations
     void pushFront(const T& value);
     void popFront();
+    template <typename Pred>
+    bool removeFirstIf(Pred pred);
 
     // TODO: add any extra operations you need, for example:
     //   void pushFront(const T& value);
@@ -110,6 +112,35 @@ void DynamicList<T>::popFront() {
     if (head_ == nullptr) {
         tail_ == nullptr;
     }
+}
+
+template <typename T>
+template <typename Pred>
+bool DynamicList<T>::removeFirstIf(Pred pred) {
+    Item* prev = nullptr;
+    Item* current = head_;
+    
+    while (current != nullptr) {
+        if (pred(current->value)) {
+            if (prev == nullptr) {
+                head_ = current->next;
+            }
+            else {
+                prev->next = current->next;
+            }
+
+            if (current == tail_) {
+                tail_ = prev;
+            }
+
+            delete current;
+            size_--;
+            return true;
+        }
+        prev = current;
+        current = current->next;
+    }
+    return false;
 }
 
 #endif
