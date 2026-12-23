@@ -97,4 +97,19 @@ void DynamicList<T>::pushFront(const T& value) {
     size_++;
 }
 
+template <typename T>
+void DynamicList<T>::popFront() {
+    if (head_ == nullptr) return;
+
+    Item* prev_head = head_;
+    head_ = head_->next;
+
+    delete prev_head;
+    size_--;
+
+    if (head_ == nullptr) {
+        tail_ == nullptr;
+    }
+}
+
 #endif
