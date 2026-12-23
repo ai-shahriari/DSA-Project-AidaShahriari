@@ -22,6 +22,10 @@ public:
     Item* head() const; 
     void clear();
 
+    //additional operations
+    void pushFront(const T& value);
+    void popFront();
+
     // TODO: add any extra operations you need, for example:
     //   void pushFront(const T& value);
     //   void popFront();
@@ -79,6 +83,18 @@ void DynamicList<T>::clear() {
 
     tail_ = nullptr;
     size_ = 0;
+}
+
+template <typename T>
+void DynamicList<T>::pushFront(const T& value) {
+    Item* new_head = new Item {value, head_};
+    head_ = new_head;
+
+    if (tail_ == nullptr) {
+        tail_ = new_head;
+    }
+
+    size_++;
 }
 
 #endif
