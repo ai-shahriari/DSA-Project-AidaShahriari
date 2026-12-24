@@ -1,9 +1,24 @@
 #include "Graph.hpp"
 #include <iostream>
 
-bool Graph::addNode(int /*number*/) {
-    // TODO: first node becomes start_; reject duplicates.
-    return false;
+bool Graph::addNode(int number) {
+  
+
+    if(hasNode(number))
+    {
+        return false;
+    }
+
+    Node* newNode = new Node(number);
+    nodes_.insert(newNode);
+    order_.pushBack(newNode);
+
+    if(start_==nullptr)
+    {
+        start_ = newNode;
+    }
+    invalidateDijkstraCache();
+    return true;
 }
 
 bool Graph::addEdge(int /*a*/, int /*b*/, int /*cost*/) {
@@ -26,9 +41,12 @@ bool Graph::openEdge(int /*a*/, int /*b*/) {
     return false;
 }
 
-bool Graph::hasNode(int /*number*/) const {
+bool Graph::hasNode(int number) const {
+
     // TODO
-    return false;
+
+
+    return nodes_.find(number) != nullptr;
 }
 
 void Graph::printDfsOrder() {
@@ -51,7 +69,9 @@ bool Graph::setWeightedMode(double /*alpha*/) {
 }
 
 void Graph::invalidateDijkstraCache() {
-    // TODO: bump graphVersion_; stale caches are detected lazily.
+   
+
+    ++graphVersion_;
 }
 
 void Graph::dfs(Node* /*node*/) {
