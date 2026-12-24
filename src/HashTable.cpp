@@ -58,7 +58,12 @@ Node* HashTable::find(int number) const {
 }
 
 int HashTable::hash(int number) const {
-    return number % capacity;
+    int index = number % capacity;
+    if(index<0)
+    {
+        index+=capacity;
+    }
+    return index;
 }
 
 void HashTable::rehash(int newCapacity) {
