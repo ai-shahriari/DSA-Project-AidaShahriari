@@ -2,10 +2,12 @@
 #define HASH_TABLE_HPP
 
 #include "Node.hpp"
+#include "DynamicList.hpp"
 
 // Node lookup by cafe number.
 // Owns inserted Node objects; callers use non-owning Node*.
 class HashTable {
+static const int INITIAL_CAPACITY = 16;
 public:
     HashTable();
     ~HashTable();
@@ -17,8 +19,12 @@ public:
     Node* find(int number) const;
 
 private:
-    int hash(int number) const;
+    DynamicList<Node*>* buckets;
 
+    int capacity;
+    int size;
+
+    int hash(int number) const;
     // TODO: storage and collision handling.
     // Raw arrays are allowed here; STL containers are not.
 };

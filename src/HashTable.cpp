@@ -1,11 +1,25 @@
 #include "HashTable.hpp"
 
 HashTable::HashTable() {
-    // TODO
+    size = 0;
+    capacity = INITIAL_CAPACITY;
+    buckets = new DynamicList<Node*>[capacity];
 }
 
 HashTable::~HashTable() {
     // TODO: delete owned nodes and table memory.
+    for(int i = 0; i < capacity; i++) {
+        auto current = buckets[i].head();
+
+        while (current != nullptr) {
+            delete current -> value;
+            current = current->next;
+        }
+
+        buckets[i].clear();
+    }
+
+    delete[] buckets;
 }
 
 void HashTable::insert(Node* /*node*/) {
