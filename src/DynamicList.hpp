@@ -50,7 +50,7 @@ void DynamicList<T>::pushBack(const T& value) {
     Item* new_tail = new Item {value, nullptr};
     
     if (tail_ == nullptr) {
-        head_ == new_tail;
+        head_ = new_tail;
     }
     else {
         tail_->next = new_tail;
@@ -110,7 +110,7 @@ void DynamicList<T>::popFront() {
     size_--;
 
     if (head_ == nullptr) {
-        tail_ == nullptr;
+        tail_ = nullptr;
     }
 }
 
