@@ -8,6 +8,7 @@
 // Owns inserted Node objects; callers use non-owning Node*.
 class HashTable {
 static const int INITIAL_CAPACITY = 16;
+static const double MAXIMUM_LOAD_FACTOR = 0.75;
 public:
     HashTable();
     ~HashTable();
@@ -25,6 +26,7 @@ private:
     int size;
 
     int hash(int number) const;
+    void rehash(int newCapacity);
     // TODO: storage and collision handling.
     // Raw arrays are allowed here; STL containers are not.
 };

@@ -22,8 +22,26 @@ HashTable::~HashTable() {
     delete[] buckets;
 }
 
-void HashTable::insert(Node* /*node*/) {
-    // TODO
+void HashTable::insert(Node* node) {
+    if (node == nullptr)
+        return;
+    
+    Node* existing = find(node->number);
+
+    if (existing != nullptr) {
+        if (existing != node)
+            delete node;
+        return;
+    }
+
+    if (size + 1 > capacity * MAXIMUM_LOAD_FACTOR) {
+        rehash(capacity * 2);
+    }
+
+    int index = hash(node->number);
+
+    buckets[index].pushBack(node);
+    size++;
 }
 
 Node* HashTable::find(int /*number*/) const {
@@ -31,7 +49,31 @@ Node* HashTable::find(int /*number*/) const {
     return nullptr;
 }
 
-int HashTable::hash(int /*number*/) const {
-    // TODO
+int HashTable::hash(int number) const {
     return 0;
+}
+
+void HashTable::rehash(int newCapacity) {
+    DynamicList<Node*>* newBuckets = new DynamicList<Node*>[newCapacity];
+
+    int oldCapacity = capacity;
+    DynamicList<Node*>* oldBuckets = buckets;
+
+    capacity = newCapacity;
+
+    for (int i = 0; i < oldCapacity; i++) {
+        auto current = oldBuckets[i].head();
+        
+        while (current != nullptr) {
+            Node* node = current->value;
+            
+            int index = hash(node->number);
+
+            newBuckets[index].pushBack(node);
+
+            current = current->next;
+        }
+    }
+    delete[] oldBuckets;
+    buckets = newBuckets;
 }
