@@ -44,8 +44,16 @@ void HashTable::insert(Node* node) {
     size++;
 }
 
-Node* HashTable::find(int /*number*/) const {
-    // TODO
+Node* HashTable::find(int number) const {
+    int index = hash(number);
+    auto current = buckets[index].head();
+
+    while (current != nullptr) {
+        if (current->value->number == number)
+            return current->value;
+        current = current->next;
+    }
+
     return nullptr;
 }
 
