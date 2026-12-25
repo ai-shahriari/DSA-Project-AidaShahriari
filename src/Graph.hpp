@@ -26,6 +26,10 @@ private:
     Node* start_ = nullptr;
     DynamicList<Node*>order_;
     Edge* findEdge(int a,int b) const;
+    void dijkstra(Node* source);
+    double score(const DynamicList<long long>& distances) const;
+    void findFairMeetingNodes(const DynamicList<int>&participants,DynamicList<int>& result);
+
 
     double alpha_ = 1.0;     // 1.0 = fair mode
     int graphVersion_ = 0;

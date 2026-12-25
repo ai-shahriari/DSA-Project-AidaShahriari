@@ -62,19 +62,54 @@ bool Graph::addEdge(int a, int b, int cost) {
     return true;
 }
 
-bool Graph::updateEdge(int /*a*/, int /*b*/, int /*cost*/) {
-    // TODO: keep open/closed state; invalidate cache on real change.
-    return false;
+bool Graph::updateEdge(int a, int b, int cost) {
+    Edge* forward = findEdge(a,b);
+    Edge* backward = findEdge(b,a);
+    if(forward == nullptr || backward == nullptr || cost<0)
+    {
+        return false;
+    }
+    if(forward->cost!=cost)
+    
+    {
+        forward->cost = cost ;
+        backward ->cost = cost;
+        invalidateDijkstraCache();
+    }
+    return true;
 }
 
-bool Graph::closeEdge(int /*a*/, int /*b*/) {
-    // TODO: keep cost; invalidate cache on real change.
-    return false;
+bool Graph::closeEdge(int a, int b) {
+    Edge* forward = findEdge(a,b);
+    Edge* backward = findEdge(b,a);
+    if(forward == nullptr || backward == nullptr)
+    {
+        return false;
+    }
+    if(!forward -> closed )
+    {
+        forward->closed = true;
+        backward->closed = true;
+        invalidateDijkstraCache();
+    }
+
+    return true;
 }
 
-bool Graph::openEdge(int /*a*/, int /*b*/) {
-    // TODO: keep cost; invalidate cache on real change.
-    return false;
+bool Graph::openEdge(int a, int b) {
+    Edge* forward = findEdge(a,b);
+    Edge* backward = findEdge(b,a);
+    if(backward==nullptr||forward==nullptr)
+    {
+        return false;
+    }
+    if(forward->closed)
+    {
+        forward->closed = false;
+        backward->closed = false;
+        invalidateDijkstraCache();
+    }
+    return true;
 }
 
 bool Graph::hasNode(int number) const {

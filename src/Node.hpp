@@ -13,12 +13,15 @@ struct Edge {
 
 struct DijkstraResult {
     int destination;
-    int distance;
+    long long distance;
 };
+const long long unreachable = -1;
 
 struct Node {
     int number;
     bool visited = false;
+    long long tentative = unreachable;
+    
     DynamicList<Edge> edges;
 
     // Cached distances from this node; valid only if
