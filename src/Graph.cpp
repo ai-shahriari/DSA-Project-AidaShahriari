@@ -156,12 +156,17 @@ void Graph::printFairMeetingNodes(const DynamicList<int>& participants) {
 }
 
 void Graph::setFairMode() {
-    // TODO
+    alpha_ = 1.0;
 }
 
-bool Graph::setWeightedMode(double /*alpha*/) {
-    // TODO: alpha must be in [0, 1].
-    return false;
+bool Graph::setWeightedMode(double alpha) {
+    if(!(alpha>=0.0 && alpha<=1.0))
+    {
+        return false;
+    }
+    alpha_ = alpha;
+    return true;
+    
 }
 
 void Graph::invalidateDijkstraCache() {
@@ -346,4 +351,18 @@ void Graph::findFairMeetingNodes(const DynamicList<int>&participants,DynamicList
     }
     
 
+}
+bool Graph::removeEdge(int a,int b)
+{
+    if(findEdge(a,b)==nullptr)
+    {
+        return false;
+    }
+    Node* first = nodes_.find(a);
+    Node* second = nodes_.find(b);
+
+    first->edges.removeFirstIf([second](const Edge& e){return e.target == second;});
+    second->edges.removeFirstIf([first](const Edge& e){return e.target==first;});
+    invalidateDijkstraCache();
+    return true;
 }
