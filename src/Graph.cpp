@@ -132,10 +132,27 @@ void Graph::printDfsOrder() {
     }
 }
 
-void Graph::printFairMeetingNodes(const DynamicList<int>& /*participants*/) {
-    // TODO: skip cafes unreachable for anyone; print all best cafes
-    // in ascending order (ties within kScoreTolerance), else "None".
-    // Use cached distances when the version matches.
+void Graph::printFairMeetingNodes(const DynamicList<int>& participants) {
+
+        DynamicList<int>result;
+    findFairMeetingNodes(participants,result);
+    if(result.isEmpty())
+    {
+        cout<<"None\n";
+        return;
+    }
+    for(auto item = result.head();item!=nullptr;item = item->next)
+    {
+        if(item!=result.head())
+        {
+            cout<<' ';
+            
+        }
+        cout<<item->value;
+    }
+    cout<<'\n';
+
+
 }
 
 void Graph::setFairMode() {
@@ -240,4 +257,93 @@ double Graph :: score(const DynamicList<long long>&distances)const
     double fair = n> 1? diffrences/(n*(n-1)/2):0.0;
     double average = sum/n;
     return alpha_ * fair + (1.0 - alpha_) * average;
+}
+void Graph::findFairMeetingNodes(const DynamicList<int>&participants,DynamicList<int>&result)
+{
+    result.clear();
+    if(participants.isEmpty())
+    {
+        return;
+    }
+    DynamicList<DynamicList<DijkstraResult>::Item*>cursors;
+    for(auto p = participants.head();p!=nullptr;p=p->next)
+    {
+        Node* source = nodes_.find(p->value);
+        if(source==nullptr)
+        {
+            return;
+        }
+        if(source->dijkstraCacheVersion!=graphVersion_)
+        {
+            dijkstra(source);
+        }
+        cursors.pushBack(source->dijkstraResults.head());
+    }
+    struct Candidate
+    {
+        int number;
+        double score;
+    };
+    DynamicList<Candidate>candidates;
+    double best = 0.0;
+    for(auto cafe = order_.head();cafe!=nullptr;cafe=cafe->next)
+    {
+        DynamicList<long long>distances;
+        bool reachable = true;
+        for(auto c = cursors.head();c!=nullptr;c=c->next)
+        {
+            long long d = c->value->value.distance;
+            c->value = c->value->next;
+            if(d == unreachable)
+            {
+                reachable = false;
+            }
+            distances.pushBack(d);
+        }
+        if(!reachable)
+        {
+            continue;
+        }
+        double value = score(distances);
+        if(candidates.isEmpty()||value<best)
+        {
+            best = value;
+        }
+        candidates.pushBack(Candidate{cafe->value->number,value});
+
+    }
+    int previous = 0;
+    bool first = true;
+    while(true)
+    {
+        int next = 0;
+        bool found = false;
+        for(auto item = candidates.head();item!=nullptr;item=item->next)
+        {
+            const Candidate& c = item->value;
+            if(c.score - best > kScoreTolerance)
+            {
+                continue;
+            }
+            if(!first && c.number <=previous)
+            {
+                continue;
+            }
+            if(!found||c.number<next)
+            {
+                next = c.number;
+                found = true;
+            }
+
+        }
+        if(!found)
+        {
+            break;
+        }
+        result.pushBack(next);
+        previous = next;
+        first = false;
+    }
+    
+
 }
