@@ -8,7 +8,7 @@
 // Owns inserted Node objects; callers use non-owning Node*.
 class HashTable {
 static const int INITIAL_CAPACITY = 16;
-static const double MAXIMUM_LOAD_FACTOR = 0.75;
+static constexpr double MAXIMUM_LOAD_FACTOR = 0.75;
 public:
     HashTable();
     ~HashTable();
