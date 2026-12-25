@@ -171,3 +171,73 @@ void Graph::dfs(Node* node) {
     }
 
 }
+void Graph::dijkstra(Node* source)
+{
+    for(auto item = order_.head();item!=nullptr;item = item->next)
+    {
+        item->value->tentative = unreachable;
+        item->value->visited = false;
+    }
+    source->tentative = 0;
+    while(true)
+    {
+        Node* current = nullptr;
+        for(auto item = order_.head();item!=nullptr;item = item->next)
+        {
+            Node* node = item->value;
+            if(node->visited||node->tentative == unreachable)
+            {
+                continue;
+            }
+            if(current ==  nullptr||node->tentative<current->tentative)
+            {
+                current = node;
+            }
+
+        }
+        if(current == nullptr)
+        {
+            break;
+        }
+        current ->visited = true;
+        for(auto item = current ->edges.head();item!=nullptr;item = item->next)
+        {
+            const Edge& edge = item->value;
+            if(edge.closed||edge.target->visited)
+            {
+                continue;
+            }
+            long long candidate = current ->tentative+edge.cost;
+            if(edge.target -> tentative == unreachable||candidate<edge.target->tentative)
+            {
+                edge.target->tentative =candidate;
+            }
+        }
+    }
+    source ->dijkstraResults.clear();
+    for(auto item = order_.head();item!=nullptr;item = item->next)
+    {
+        source->dijkstraResults.pushBack(DijkstraResult{item->value->number, item ->value->tentative});
+        item -> value ->visited = false;
+    }
+    source->dijkstraCacheVersion = graphVersion_;
+}
+double Graph :: score(const DynamicList<long long>&distances)const
+{
+    long long n = distances.size();
+    double sum = 0.0;
+    double diffrences = 0.0;
+
+    for(auto i = distances.head();i!=nullptr;i=i->next)
+    {
+        sum+=i->value;
+        for(auto j = i->next;j!=nullptr;j=j->next)
+        {
+            long long diff = i->value - j->value;
+            diffrences+= diff<0 ? - diff : diff;
+        }
+    }
+    double fair = n> 1? diffrences/(n*(n-1)/2):0.0;
+    double average = sum/n;
+    return alpha_ * fair + (1.0 - alpha_) * average;
+}
