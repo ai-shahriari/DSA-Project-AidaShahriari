@@ -248,7 +248,7 @@ double Graph :: score(const DynamicList<long long>&distances)const
 {
     long long n = distances.size();
     double sum = 0.0;
-    double diffrences = 0.0;
+    double differences = 0.0;
 
     for(auto i = distances.head();i!=nullptr;i=i->next)
     {
@@ -256,10 +256,10 @@ double Graph :: score(const DynamicList<long long>&distances)const
         for(auto j = i->next;j!=nullptr;j=j->next)
         {
             long long diff = i->value - j->value;
-            diffrences+= diff<0 ? - diff : diff;
+            differences+= diff<0 ? - diff : diff;
         }
     }
-    double fair = n> 1? diffrences/(n*(n-1)/2):0.0;
+    double fair = n> 1? differences/(n*(n-1)/2):0.0;
     double average = sum/n;
     return alpha_ * fair + (1.0 - alpha_) * average;
 }
