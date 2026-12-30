@@ -33,6 +33,8 @@ int main() {
         graph.addEdge(a, b, cost);
     }
 
+    DynamicList<int> participants = DynamicList<int>();
+
     // TODO: participant list (DynamicList<int>).
 
     std::string command;
@@ -44,10 +46,26 @@ int main() {
         } else if (command == "join") {
             int node;
             std::cin >> node;
+            if (graph.hasNode(node)) {
+                participants.pushBack(node);
+                graph.printFairMeetingNodes(participants);
+            }
+            else {
+                std::cerr << "Error: graph does not contain node." << std::endl;
+            }
             // TODO: validate, update participants, print result.
         } else if (command == "left") {
             int node;
             std::cin >> node;
+            if (graph.hasNode(node)) {
+                if (participants.removeFirstIf([node](const int& n) {return n == node;})) {
+                    graph.printFairMeetingNodes(participants);
+                }
+                else {
+                    std::cerr << "Error: no participant at node.";
+                }
+                std::cerr << "Error: graph does not contain node" << std::endl;
+            }
             // TODO: validate, remove one occurrence, print result.
         } else if (command == "update") {
             int u = 0, v = 0, cost = 0;
