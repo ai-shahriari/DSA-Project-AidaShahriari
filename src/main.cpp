@@ -107,7 +107,7 @@ int main() {
                 double alpha = 0.0;
                 std::cin >> alpha;
 
-                if (std::isfinite(alpha) && a >= 0 && alpha <= 1) {
+                if (std::isfinite(alpha) && alpha >= 0 && alpha <= 1) {
                     graph.setWeightedMode(alpha);
                     if (!participants.isEmpty())
                         graph.printFairMeetingNodes(participants);
