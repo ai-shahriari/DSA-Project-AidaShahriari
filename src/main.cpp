@@ -106,7 +106,7 @@ int main() {
             } else if (mode == "weighted") {
                 double alpha = 0.0;
                 std::cin >> alpha;
-                
+
                 if (alpha >= 0 && alpha <= 1) {
                     graph.setWeightedMode(alpha);
                     if (!participants.isEmpty())
@@ -115,10 +115,19 @@ int main() {
                 else {
                     std::cerr << "Error: alpha out of range." << std::endl;
                 }
-                
-            } else {
-                /* TODO: add, remove, unknown command */
             }
+    
+        } else if (command == "add") {
+            int u = 0, v = 0, cost = 0;
+            std::cin >> u >> v >> cost;
+
+            if (graph.addEdge(u, v, cost)) {
+                if (!participants.isEmpty())
+                    graph.printFairMeetingNodes(participants);
+            } else {
+                std::cerr << "Error: street has to be between two existing cafés, and should not already exist." << std::endl;
+            }
+
         }
     }
     return 0;
