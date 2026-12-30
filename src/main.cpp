@@ -35,8 +35,6 @@ int main() {
 
     DynamicList<int> participants = DynamicList<int>();
 
-    // TODO: participant list (DynamicList<int>).
-
     std::string command;
     while (std::cin >> command) {
         if (command == "exit") {
@@ -46,39 +44,35 @@ int main() {
         } else if (command == "join") {
             int node;
             std::cin >> node;
+
             if (graph.hasNode(node)) {
                 participants.pushBack(node);
                 graph.printFairMeetingNodes(participants);
+            } else {
+                std::cerr << "Error: no such café." << std::endl;
             }
-            else {
-                std::cerr << "Error: graph does not contain node." << std::endl;
-            }
-            // TODO: validate, update participants, print result.
+
         } else if (command == "left") {
             int node;
             std::cin >> node;
-            if (graph.hasNode(node)) {
-                if (participants.removeFirstIf([node](const int& n) {return n == node;})) {
-                    graph.printFairMeetingNodes(participants);
-                }
-                else {
-                    std::cerr << "Error: no participant at node." << std::endl;
-                }
-                std::cerr << "Error: graph does not contain node." << std::endl;
+
+            if (participants.removeFirstIf([node](const int& n) {return n == node;})) {
+                graph.printFairMeetingNodes(participants);
+            } else {
+                std::cerr << "Error: no participant at such café." << std::endl;
             }
-            // TODO: validate, remove one occurrence, print result.
+
         } else if (command == "update") {
             int u = 0, v = 0, cost = 0;
             std::cin >> u >> v >> cost;
+
             if (graph.updateEdge(u, v, cost)) {
                 if (!participants.isEmpty())
                     graph.printFairMeetingNodes(participants);
-            }
-            else {
+            } else {
                 std::cerr << "Error: street must already exist, and cost must be non-negative." << std::endl;
             }
-            // TODO: validate parsing; on success print result.
-            //graph.updateEdge(u, v, cost);
+
         } else if (command == "close") {
             int u = 0, v = 0;
             std::cin >> u >> v;
