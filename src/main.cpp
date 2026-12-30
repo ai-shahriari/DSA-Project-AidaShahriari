@@ -87,19 +87,26 @@ int main() {
         } else if (command == "open") {
             int u = 0, v = 0;
             std::cin >> u >> v;
-            // TODO
-            graph.openEdge(u, v);
+
+            if (graph.openEdge(u, v)) {
+                if (!participants.isEmpty())
+                    graph.printFairMeetingNodes(participants);
+            } else {
+                std::cerr << "Error: street must already exist.";
+            }
+            
         } else if (command == "mode") {
             std::string mode;
             std::cin >> mode;
+
             if (mode == "fair") {
                 graph.setFairMode();
                 if (!participants.isEmpty())
                     graph.printFairMeetingNodes(participants);
-                // TODO: print result
             } else if (mode == "weighted") {
                 double alpha = 0.0;
                 std::cin >> alpha;
+                
                 if (alpha >= 0 && alpha <= 1) {
                     graph.setWeightedMode(alpha);
                     if (!participants.isEmpty())
@@ -108,8 +115,7 @@ int main() {
                 else {
                     std::cerr << "Error: alpha out of range." << std::endl;
                 }
-                // TODO: validate parsing; on success print result.
-                //graph.setWeightedMode(alpha);
+                
             } else {
                 /* TODO: add, remove, unknown command */
             }
