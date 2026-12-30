@@ -77,8 +77,13 @@ int main() {
             int u = 0, v = 0;
             std::cin >> u >> v;
 
-            // TODO
-            //graph.closeEdge(u, v);
+            if (graph.closeEdge(u, v)) {
+                if (!participants.isEmpty())
+                    graph.printFairMeetingNodes(participants);
+            } else {
+                std::cerr << "Error: street must already exist." << std::endl;
+            }
+
         } else if (command == "open") {
             int u = 0, v = 0;
             std::cin >> u >> v;
