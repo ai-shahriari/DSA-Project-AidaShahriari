@@ -1,6 +1,6 @@
 #include <iostream>
 #include <string>
-
+#include <cmath>
 #include "Graph.hpp"
 
 // Input:
@@ -49,7 +49,7 @@ int main() {
                 participants.pushBack(node);
                 graph.printFairMeetingNodes(participants);
             } else {
-                std::cerr << "Error: no such café." << std::endl;
+                std::cerr << "Error: café does not exist." << std::endl;
             }
 
         } else if (command == "left") {
@@ -59,7 +59,7 @@ int main() {
             if (participants.removeFirstIf([node](const int& n) {return n == node;})) {
                 graph.printFairMeetingNodes(participants);
             } else {
-                std::cerr << "Error: no participant at such café." << std::endl;
+                std::cerr << "Error: no participant starts at this café." << std::endl;
             }
 
         } else if (command == "update") {
@@ -70,7 +70,7 @@ int main() {
                 if (!participants.isEmpty())
                     graph.printFairMeetingNodes(participants);
             } else {
-                std::cerr << "Error: street must already exist, and cost must be non-negative." << std::endl;
+                std::cerr << "Error: street does not exist or cost is negative." << std::endl;
             }
 
         } else if (command == "close") {
@@ -81,7 +81,7 @@ int main() {
                 if (!participants.isEmpty())
                     graph.printFairMeetingNodes(participants);
             } else {
-                std::cerr << "Error: street must already exist." << std::endl;
+                std::cerr << "Error: street does not exist." << std::endl;
             }
 
         } else if (command == "open") {
@@ -92,7 +92,7 @@ int main() {
                 if (!participants.isEmpty())
                     graph.printFairMeetingNodes(participants);
             } else {
-                std::cerr << "Error: street must already exist.";
+                std::cerr << "Error: street does not exist.";
             }
             
         } else if (command == "mode") {
@@ -107,14 +107,16 @@ int main() {
                 double alpha = 0.0;
                 std::cin >> alpha;
 
-                if (alpha >= 0 && alpha <= 1) {
+                if (std::isfinite(alpha) && a >= 0 && alpha <= 1) {
                     graph.setWeightedMode(alpha);
                     if (!participants.isEmpty())
                         graph.printFairMeetingNodes(participants);
                 }
                 else {
-                    std::cerr << "Error: alpha out of range." << std::endl;
+                    std::cerr << "Error: alpha must be a finite number between 0 and 1." << std::endl;
                 }
+            } else {
+                std::cerr << "Error: unknown mode." << std::endl;
             }
     
         } else if (command == "add") {
@@ -125,7 +127,7 @@ int main() {
                 if (!participants.isEmpty())
                     graph.printFairMeetingNodes(participants);
             } else {
-                std::cerr << "Error: street has to be between two existing cafés, and should not previously exist." << std::endl;
+                std::cerr << "Error: invalid street: cafés must exist, be distinct, and not already be connected; cost must be non-negative." << std::endl;
             }
 
         } else if (command == "remove") {
@@ -136,13 +138,13 @@ int main() {
                 if (!participants.isEmpty())
                     graph.printFairMeetingNodes(participants);
             } else {
-                std::cerr << "Error: street must previously exist." << std::endl;
+                std::cerr << "	Error: street does not exist." << std::endl;
             }
 
         } else {
-            std::cerr << "Error: no such command." << std::endl;
+            std::cerr << "Error: unknown command." << std::endl;
         }
-        
+
     }
     return 0;
 }
