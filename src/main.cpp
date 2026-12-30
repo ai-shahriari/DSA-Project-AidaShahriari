@@ -62,21 +62,29 @@ int main() {
                     graph.printFairMeetingNodes(participants);
                 }
                 else {
-                    std::cerr << "Error: no participant at node.";
+                    std::cerr << "Error: no participant at node." << std::endl;
                 }
-                std::cerr << "Error: graph does not contain node" << std::endl;
+                std::cerr << "Error: graph does not contain node." << std::endl;
             }
             // TODO: validate, remove one occurrence, print result.
         } else if (command == "update") {
             int u = 0, v = 0, cost = 0;
             std::cin >> u >> v >> cost;
+            if (graph.updateEdge(u, v, cost)) {
+                if (!participants.isEmpty())
+                    graph.printFairMeetingNodes(participants);
+            }
+            else {
+                std::cerr << "Error: street must already exist, and cost must be non-negative." << std::endl;
+            }
             // TODO: validate parsing; on success print result.
-            graph.updateEdge(u, v, cost);
+            //graph.updateEdge(u, v, cost);
         } else if (command == "close") {
             int u = 0, v = 0;
             std::cin >> u >> v;
+
             // TODO
-            graph.closeEdge(u, v);
+            //graph.closeEdge(u, v);
         } else if (command == "open") {
             int u = 0, v = 0;
             std::cin >> u >> v;
