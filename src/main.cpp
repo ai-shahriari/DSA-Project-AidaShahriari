@@ -125,10 +125,24 @@ int main() {
                 if (!participants.isEmpty())
                     graph.printFairMeetingNodes(participants);
             } else {
-                std::cerr << "Error: street has to be between two existing cafés, and should not already exist." << std::endl;
+                std::cerr << "Error: street has to be between two existing cafés, and should not previously exist." << std::endl;
             }
 
+        } else if (command == "remove") {
+            int u = 0, v = 0;
+            std::cin >> u >> v;
+
+            if (graph.removeEdge(u, v)) {
+                if (!participants.isEmpty())
+                    graph.printFairMeetingNodes(participants);
+            } else {
+                std::cerr << "Error: street must previously exist." << std::endl;
+            }
+
+        } else {
+            std::cerr << "Error: no such command." << std::endl;
         }
+        
     }
     return 0;
 }
